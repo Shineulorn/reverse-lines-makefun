@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const name = readdirSync("/input")[0];
-// Latin1 keeps every byte intact, BOM and CR included.
+// Latin1 round-trips every byte, including BOM and CR.
 const text = readFileSync("/input/" + name, "latin1");
 let lines: string[] = [];
 if (text.length > 0) {
